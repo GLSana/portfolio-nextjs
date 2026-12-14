@@ -169,7 +169,7 @@ export function Hero() {
         <div className="flex items-center gap-3">
           <div className="hidden -space-x-1.5 sm:flex" aria-hidden>
             <span className="relative size-7 overflow-hidden rounded-full ring-2 ring-white">
-              <Image src="/akila.jpg" alt="" fill sizes="28px" className="scale-150 object-cover object-[50%_30%]" />
+              <Image src="/akila-2026.jpg" alt="" fill sizes="28px" className="scale-150 object-cover object-[50%_55%]" />
             </span>
             <span className="grid size-7 place-items-center rounded-full bg-orange text-[11px] font-semibold text-white ring-2 ring-white">F</span>
             <span className="grid size-7 place-items-center rounded-full bg-[#14AE5C] text-[11px] font-semibold text-white ring-2 ring-white">D</span>
@@ -243,7 +243,7 @@ export function Hero() {
       <Draggable bounds={canvas} rotate={5} delay={0.9} className="right-[5%] top-[38%] md:right-[4%] md:top-[17%]">
         <figure className="w-32 bg-white sm:w-44 p-2.5 pb-3 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.35)] lg:w-52">
           <div className="relative aspect-square overflow-hidden bg-[#eee]">
-            <Image src="/akila.jpg" alt={`Photo of ${profile.name}`} fill sizes="208px" className="object-cover" priority draggable={false} />
+            <Image src="/akila-2026.jpg" alt={`Photo of ${profile.name}`} fill sizes="208px" className="object-cover" priority draggable={false} />
           </div>
           <figcaption className="mt-2 text-center font-hand text-2xl leading-none text-ink">hi, that&apos;s me</figcaption>
         </figure>

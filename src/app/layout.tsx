@@ -26,10 +26,10 @@ export const metadata: Metadata = {
     description,
     url: profile.site,
     siteName: profile.name,
-    images: [{ url: "/akila.jpg", width: 600, height: 600, alt: profile.name }],
+    images: [{ url: "/akila-2026.jpg", width: 600, height: 600, alt: profile.name }],
     type: "website",
   },
-  twitter: { card: "summary", title, description, images: ["/akila.jpg"] },
+  twitter: { card: "summary", title, description, images: ["/akila-2026.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#ebeae6" };
@@ -40,7 +40,7 @@ const jsonLd = {
   name: profile.name,
   jobTitle: profile.role,
   url: profile.site,
-  image: `${profile.site}/akila.jpg`,
+  image: `${profile.site}/akila-2026.jpg`,
   sameAs: [profile.github, profile.linkedin],
 };
 

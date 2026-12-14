@@ -96,7 +96,7 @@ export function About() {
               className="w-72 bg-white p-3 pb-4 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.35)] sm:w-80"
             >
               <div className="relative aspect-[4/5] overflow-hidden bg-[#eee]">
-                <Image src="/akila.jpg" alt={`Portrait of ${profile.name}`} fill sizes="320px" className="object-cover object-[50%_30%]" />
+                <Image src="/akila-2026.jpg" alt={`Portrait of ${profile.name}`} fill sizes="320px" className="object-cover object-[50%_55%]" />
               </div>
               <figcaption className="mt-3 text-center font-hand text-3xl leading-none">Nalanda → Sabaragamuwa → Qriomatrix</figcaption>
             </motion.figure>

@@ -216,7 +216,7 @@ export function Work() {
             Work<span className="text-orange">.</span>
           </h2>
           <p className="max-w-sm pb-4 text-lg leading-snug text-ink-2 lg:col-span-4 lg:justify-self-end">
-            Nine products in two years. AI, SaaS, social, marketplace and B2B. Here are a few I&apos;m proud of.
+            Ten products in two years. AI, SaaS, social, commerce and B2B. Here are a few I&apos;m proud of.
           </p>
         </div>
 
