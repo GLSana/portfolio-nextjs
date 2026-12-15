@@ -40,6 +40,15 @@
     overflow-x: clip;
   }
 
+  /* Page scrollbar hidden: the top ScrollProgress bar shows position instead.
+     Scrolling (wheel, trackpad, keyboard, touch) still works. */
+  html {
+    scrollbar-width: none;
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
   ::selection {
     background: var(--color-select);
     color: white;

@@ -1,5 +1,6 @@
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Cursor } from "@/components/Cursor";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { Dock } from "@/components/Dock";
 import { Hero } from "@/components/Hero";
 import { Work } from "@/components/Work";
@@ -13,6 +14,7 @@ export default function Home() {
     <>
       <SmoothScroll />
       <Cursor />
+      <ScrollProgress />
       <main>
         <Hero />
         <Work />
