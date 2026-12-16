@@ -15,7 +15,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/akila-santhush-6095631bb/",
   site: "https://akilasanthush.vercel.app",
   // Drop a PDF in /public and set e.g. "/Akila_Santhush_CV.pdf" to show a CV link.
-  resumeUrl: "/Akila_Santhush_CV.pdf",
+  resumeUrl: "/Akila_Santhush_Product_Designer_CV.pdf",
   available: true,
 };
 
