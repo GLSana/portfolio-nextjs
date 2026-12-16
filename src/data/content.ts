@@ -284,6 +284,12 @@ export const beyond = {
 
 export const history = [
   {
+    when: "2026",
+    title: "UI/UX Competition Evaluator",
+    where: "NEXUS 2026, University of Moratuwa",
+    note: "Invited to evaluate university teams' UI/UX design work in the NEXUS 2026 competition.",
+  },
+  {
     when: "Dec 2025 → now",
     title: "UI/UX Engineer",
     where: "Qriomatrix Technologies, Colombo",
