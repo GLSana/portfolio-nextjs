@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { profile } from "@/data/content";
 import { LocalTime } from "./LocalTime";
+import { FileMenu, ShareButton } from "./FileMenu";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -157,11 +158,12 @@ export function Hero() {
     <section id="top" ref={canvas} className="dot-grid relative flex min-h-[100svh] flex-col overflow-hidden">
       {/* file header bar */}
       <header className="relative z-40 flex h-12 items-center justify-between border-b border-black/10 bg-white px-3 text-[13px] sm:px-4">
-        <div className="flex items-center gap-2.5">
-          <span className="grid size-7 place-items-center rounded-md bg-ink font-display text-sm font-bold text-white">a</span>
+        <div className="flex items-center gap-1.5">
+          <a href="#top" aria-label="Back to top" className="grid size-7 place-items-center rounded-md bg-ink font-display text-sm font-bold text-white">
+            a
+          </a>
           <span className="text-ink-3">Drafts /</span>
-          <span className="font-medium">akila-portfolio</span>
-          <span className="hidden text-ink-3 sm:inline">▾</span>
+          <FileMenu />
         </div>
         <div className="hidden items-center gap-1 text-ink-3 md:flex">
           <LocalTime timeZone={profile.timezone} /> in {profile.country}
@@ -174,6 +176,9 @@ export function Hero() {
             <span className="grid size-7 place-items-center rounded-full bg-orange text-[11px] font-semibold text-white ring-2 ring-white">F</span>
             <span className="grid size-7 place-items-center rounded-full bg-[#14AE5C] text-[11px] font-semibold text-white ring-2 ring-white">D</span>
           </div>
+          <span className="hidden sm:block">
+            <ShareButton />
+          </span>
           <a
             href={`mailto:${profile.email}`}
             data-cursor="Say hi"
