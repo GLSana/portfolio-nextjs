@@ -6,18 +6,18 @@ import { useRef, useState } from "react";
 import { layers, profile } from "@/data/content";
 
 const statement =
-  "I'm Akila, a UI/UX engineer from Ambalangoda, Sri Lanka. I spend my days between a founder's idea, a user's frustration and a developer's sprint board. My job is getting all three to agree. Sometimes that's a BRD. Sometimes a prototype. Sometimes a pull request.";
+  "I'm Akila, a product designer from Ambalangoda, Sri Lanka. I spend my days between a founder's idea, a user's frustration and a developer's sprint board. My job is getting all three to agree. Sometimes that's a BRD. Sometimes a prototype. Sometimes a pull request.";
 
-const highlight = new Set(["founder's", "user's", "developer's", "BRD.", "prototype.", "request."]);
+const highlight = new Set(["founder's", "user's", "developer's", "BRD.", "prototype.", "pull", "request."]);
 
 function Word({ w, range, progress }: { w: string; range: [number, number]; progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, range, [0.14, 1]);
+  const opacity = useTransform(progress, range, [0.28, 1]);
   return (
-    <span className="relative mr-[0.25em] inline-block">
+    <>
       <motion.span style={{ opacity }} className={highlight.has(w) ? "text-orange" : undefined}>
         {w}
-      </motion.span>
-    </span>
+      </motion.span>{" "}
+    </>
   );
 }
 
@@ -74,13 +74,13 @@ function LayersPanel() {
 
 export function About() {
   const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "end 0.6"] });
   const words = statement.split(" ");
 
   return (
     <section id="about" className="dot-grid py-28 sm:py-36">
       <div className="wrap">
-        <p ref={ref} className="display max-w-6xl text-[clamp(2.2rem,5.2vw,5.2rem)] font-bold !leading-[1.02] !tracking-[-0.04em]">
+        <p ref={ref} className="display max-w-5xl text-[clamp(2rem,4.2vw,4.2rem)] font-bold !leading-[1.12] !tracking-[-0.02em]">
           {words.map((w, i) => (
             <Word key={i} w={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
           ))}

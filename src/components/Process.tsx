@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { process } from "@/data/content";
+import { beyond, process } from "@/data/content";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -90,7 +90,7 @@ function Design() {
         {/* hi-fi half */}
         <div className="space-y-3 bg-white p-5">
           <div className="font-display text-sm font-bold text-ink">Your reports</div>
-          <div className="relative aspect-video overflow-hidden rounded-md bg-gradient-to-br from-[#5B4BFF] to-[#FF9EDB]">
+          <div className="relative aspect-video overflow-hidden rounded-md bg-[#5B4BFF]">
             <svg viewBox="0 0 100 50" className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
               <path d="M0 40 L20 30 L40 34 L60 18 L80 22 L100 8" fill="none" stroke="white" strokeWidth="2" />
             </svg>
@@ -135,7 +135,7 @@ function Code() {
           ))}
         </pre>
         <div className="flex items-center justify-between border-t border-white/5 px-4 py-3">
-          <span className="font-mono text-[11px] text-[#98C379]">✓ merged into main</span>
+          <span className="font-mono text-[11px] text-[#98C379]">✓ matches the design, ready for release</span>
           <span className="rounded-md bg-white px-3 py-1.5 text-[11px] font-medium text-ink">Export PDF</span>
         </div>
       </div>
@@ -143,7 +143,167 @@ function Code() {
   );
 }
 
-const stages = [Notes, Doc, Design, Code];
+
+function Flows() {
+  const box = "rounded-md bg-white px-3 py-2 text-center text-[12px] font-medium text-ink";
+  const kids = [
+    { t: "Browse", sub: ["Search", "Filters"] },
+    { t: "Listing", sub: ["Details", "Contact"] },
+    { t: "Account", sub: ["Post an ad", "Saved"] },
+  ];
+  return (
+    <div className="relative flex h-full w-full flex-col items-center justify-center p-6">
+      <span className="absolute left-4 top-3 font-mono text-[11px] uppercase tracking-wider text-white/40">sitemap / user flow</span>
+      <div className={`${box} bg-lime`}>Home</div>
+      <div className="h-5 w-px bg-white/40" />
+      <div className="relative grid w-full max-w-md grid-cols-3 gap-4 border-t border-white/40 pt-5">
+        {kids.map((k, i) => (
+          <motion.div
+            key={k.t}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 + i * 0.08 }}
+            className="relative flex flex-col items-center gap-2"
+          >
+            <span className="absolute -top-5 h-5 w-px bg-white/40" />
+            <div className={`${box} w-full`}>{k.t}</div>
+            {k.sub.map((x) => (
+              <div key={x} className="w-full rounded-md px-3 py-1.5 text-center text-[11px] text-white/70 ring-1 ring-white/25">
+                {x}
+              </div>
+            ))}
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Wireframe() {
+  const dash = "rounded-sm border border-dashed border-white/35";
+  return (
+    <div className="flex h-full w-full items-center justify-center p-6">
+      <div className="relative w-full max-w-md space-y-3 rounded-lg bg-[#2a2a2a] p-5">
+        <div className="flex items-center justify-between">
+          <div className={`h-4 w-20 ${dash}`} />
+          <div className="flex gap-2">
+            <div className={`h-3 w-10 ${dash}`} />
+            <div className={`h-3 w-10 ${dash}`} />
+          </div>
+        </div>
+        <div className={`relative grid aspect-[16/7] place-items-center ${dash}`}>
+          <span className="font-mono text-[11px] text-white/40">hero image</span>
+        </div>
+        <div className="grid grid-cols-3 gap-3">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className={`aspect-[4/3] ${dash}`} />
+          ))}
+        </div>
+        <div className="h-2 w-full rounded-sm bg-white/15" />
+        <div className="h-2 w-2/3 rounded-sm bg-white/15" />
+        <motion.div
+          initial={{ opacity: 0, scale: 0.7, rotate: 0 }}
+          animate={{ opacity: 1, scale: 1, rotate: 5 }}
+          transition={{ delay: 0.3, type: "spring", stiffness: 260, damping: 18 }}
+          className="absolute -bottom-6 -right-4 w-36 bg-sticky p-3 font-hand text-xl leading-none text-ink"
+        >
+          “search before categories?”
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+function Prototype() {
+  const screens = ["Menu", "Cart", "Done"];
+  return (
+    <div className="flex h-full w-full items-center justify-center gap-3 p-6">
+      {screens.map((t, i) => (
+        <div key={t} className="flex items-center gap-3">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.12 }}
+            className="relative flex aspect-[9/17] w-24 flex-col gap-1.5 rounded-xl bg-white p-2.5 sm:w-28"
+          >
+            <span className="text-[11px] font-semibold text-ink">{t}</span>
+            <span className="h-1.5 w-full rounded-full bg-ink/10" />
+            <span className="h-1.5 w-3/4 rounded-full bg-ink/10" />
+            <span className="mt-auto h-5 w-full rounded-md bg-ink" />
+            {i < 2 && (
+              <motion.span
+                className="absolute bottom-3 left-1/2 size-5 -translate-x-1/2 rounded-full border-2 border-select"
+                animate={{ scale: [1, 1.6, 1], opacity: [1, 0, 1] }}
+                transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.7 }}
+              />
+            )}
+          </motion.div>
+          {i < 2 && <span className="font-mono text-lg text-select">→</span>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Testing() {
+  const people = [true, true, false, true, true];
+  return (
+    <div className="flex h-full w-full items-center justify-center p-6">
+      <div className="w-full max-w-md rounded-lg bg-white p-6 text-ink">
+        <div className="flex items-center justify-between">
+          <span className="font-display text-xl font-bold tracking-tight">Usability test</span>
+          <span className="font-mono text-[11px] text-ink-3">round 2</span>
+        </div>
+        <p className="mt-4 text-sm text-ink-2">Task 3: order a dish and pay</p>
+        <div className="mt-3 flex gap-2">
+          {people.map((ok, i) => (
+            <motion.span
+              key={i}
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1 + i * 0.08 }}
+              className={`grid size-9 place-items-center rounded-md text-[12px] font-semibold ${ok ? "bg-[#14AE5C] text-white" : "bg-orange text-white"}`}
+            >
+              P{i + 1}
+            </motion.span>
+          ))}
+        </div>
+        <p className="mt-4 font-mono text-[12px] text-ink-3">4 of 5 finished · P3 missed the cart icon</p>
+        <div className="mt-4 rounded-md bg-sticky px-3 py-2 font-hand text-xl leading-none">fix: label the cart, retest</div>
+      </div>
+    </div>
+  );
+}
+
+function Iterate() {
+  const rows = [
+    { v: "v1.0", t: "Launched", c: "bg-[#14AE5C]" },
+    { v: "", t: "Client feedback + 12 support tickets", c: "bg-white/40" },
+    { v: "v1.1", t: "Checkout revamp", c: "bg-select" },
+    { v: "v1.2", t: "New restaurant theme", c: "bg-select" },
+  ];
+  return (
+    <div className="flex h-full w-full items-center justify-center p-6">
+      <ul className="w-full max-w-md space-y-3">
+        {rows.map((r, i) => (
+          <motion.li
+            key={r.t}
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: i * 0.1 }}
+            className="flex items-center gap-4 rounded-lg bg-white/[0.06] px-4 py-3 ring-1 ring-white/10"
+          >
+            <span className={`size-2.5 shrink-0 rounded-full ${r.c}`} />
+            <span className="w-10 font-mono text-[12px] text-white/50">{r.v}</span>
+            <span className="text-[14px] text-white/85">{r.t}</span>
+          </motion.li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const stages = [Doc, Notes, Flows, Wireframe, Design, Prototype, Testing, Code, Iterate];
 
 export function Process() {
   const [active, setActive] = useState(0);
@@ -167,11 +327,11 @@ export function Process() {
     <section id="process" className="bg-ink text-paper">
       <div className="wrap pt-28 sm:pt-36">
         <h2 className="display max-w-5xl text-[clamp(3rem,8vw,8rem)] font-extrabold">
-          Most designers start at the screen. <span className="text-white/35">I start a little earlier.</span>
+          Most designers start at the screen. <span className="text-white/35">I start earlier and stay after launch.</span>
         </h2>
       </div>
 
-      <div className="wrap grid gap-10 pb-28 lg:grid-cols-2 lg:gap-20">
+      <div className="wrap grid gap-10 pb-16 lg:grid-cols-2 lg:gap-20">
         <div>
           {process.map((s, i) => {
             const M = stages[i];
@@ -182,7 +342,7 @@ export function Process() {
                   refs.current[i] = el;
                 }}
                 data-i={i}
-                className="flex min-h-[70vh] flex-col justify-center py-12 lg:min-h-[90vh]"
+                className="flex min-h-[60vh] flex-col justify-center py-10 lg:min-h-[70vh]"
               >
                 <div
                   className={`transition-opacity duration-500 ${active === i ? "lg:opacity-100" : "lg:opacity-30"}`}
@@ -190,6 +350,14 @@ export function Process() {
                   <span className="font-mono text-sm text-lime">{s.n}</span>
                   <h3 className="display mt-3 text-[clamp(2.8rem,5vw,4.8rem)] font-extrabold">{s.title}</h3>
                   <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/65">{s.body}</p>
+                  <p className="mt-5 flex flex-wrap items-center gap-2 text-sm text-white/50">
+                    With
+                    {s.with.map((w) => (
+                      <span key={w} className="rounded-full px-2.5 py-1 text-white/80 ring-1 ring-white/20">
+                        {w}
+                      </span>
+                    ))}
+                  </p>
                 </div>
                 <div className="mt-10 aspect-[4/3] overflow-hidden rounded-2xl bg-[#191919] ring-1 ring-white/10 lg:hidden">
                   <M />
@@ -221,6 +389,22 @@ export function Process() {
               </AnimatePresence>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div className="wrap border-t border-white/10 pb-28 pt-20 sm:pb-36">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h3 className="display text-[clamp(2.4rem,4.5vw,4.2rem)] font-extrabold">{beyond.title}</h3>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-white/65">{beyond.body}</p>
+          </div>
+          <ul className="grid content-start gap-3 sm:grid-cols-2 lg:col-span-7">
+            {beyond.items.map((t) => (
+              <li key={t} className="rounded-xl px-5 py-4 text-lg font-medium ring-1 ring-white/15">
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

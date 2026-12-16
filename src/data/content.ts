@@ -6,7 +6,7 @@ export const profile = {
   name: "Akila Santhush",
   first: "Akila",
   last: "Santhush",
-  role: "UI/UX Engineer",
+  role: "Product Designer",
   company: "Qriomatrix",
   country: "Sri Lanka",
   timezone: "Asia/Colombo",
@@ -41,16 +41,16 @@ export type Project = {
 };
 
 /** Big stacked posters — strongest, most recent work first */
-export const featured: Project[] = [
+const firstSet: Project[] = [
   {
     slug: "qriobot-ai",
     name: "QrioBot AI",
-    kind: "AI assistant",
+    kind: "AI ordering bot",
     company: "Qriomatrix",
     year: "2025",
-    line: "Making an AI product feel like a conversation, not a control panel.",
+    line: "Restaurant ordering through an AI bot that feels like a conversation, not a control panel.",
     role: ["UX strategy", "Conversation flows", "UI", "Design system"],
-    device: "browser",
+    device: "phone",
     bg: "#16132B",
     fg: "#F3F0FF",
     accent: "#C6F432",
@@ -73,11 +73,11 @@ export const featured: Project[] = [
   {
     slug: "the-fine-qbit",
     name: "The Fine Qbit",
-    kind: "SaaS platform",
+    kind: "E-learning platform",
     company: "Qriomatrix",
     year: "2025",
-    line: "Stakeholder requirements in, a scoped MVP and a dashboard people can actually read out.",
-    role: ["Business analysis", "BRD", "IA", "UI"],
+    line: "E-learning with advanced DRM and video streaming, designed so learners never notice the protection.",
+    role: ["Product design", "IA", "Business analysis"],
     device: "browser",
     bg: "#0E3B2E",
     fg: "#EAF5EE",
@@ -90,18 +90,18 @@ export const featured: Project[] = [
     company: "Qriomatrix",
     year: "2025",
     line: "A privacy-first social app: posts, video and a marketplace in one, with no pay-to-play reach.",
-    role: ["Product design", "Mobile UI", "Components"],
+    role: ["Product design", "Web app", "Design system"],
     device: "phone",
-    bg: "#2B4BFF",
+    bg: "#D4002C",
     fg: "#FFFFFF",
-    accent: "#FF9EDB",
+    accent: "#00A8F4",
     image: "/work/jabburr.jpg",
     href: "https://www.jabburr.com",
   },
 ];
 
 /** Index list with hover previews */
-export const more: Project[] = [
+const secondSet: Project[] = [
   {
     slug: "mft-gateway",
     name: "MFT Gateway",
@@ -153,7 +153,7 @@ export const more: Project[] = [
     year: "2025",
     line: "Fans book short, secure meetings with verified celebrities and experts.",
     role: ["Research", "Onboarding", "Mobile UI"],
-    device: "phone",
+    device: "browser",
     bg: "#F6B6D8",
     fg: "#3A0B25",
     accent: "#FFFFFF",
@@ -188,35 +188,92 @@ export const more: Project[] = [
   },
 ];
 
+const allProjects = [...firstSet, ...secondSet];
+/** The big stacked cards at the top of Work, in this order. */
+export const featuredOrder = ["basunnahe", "qriocharge", "the-fine-qbit"];
+export const featured: Project[] = featuredOrder
+  .map((slug) => allProjects.find((p) => p.slug === slug))
+  .filter((p): p is Project => Boolean(p));
+export const more: Project[] = allProjects.filter((p) => !featuredOrder.includes(p.slug));
+
+/** My workflow, in order. Every product goes through all of it. */
 export const process = [
   {
     n: "01",
-    title: "Listen",
-    body: "I sit with founders, users and whoever answers the support emails. Stakeholder interviews, user studies, competitor teardowns. Most design problems are actually unclear-requirement problems.",
+    title: "Requirements",
+    body: "I sit with the client, the PM and the business side to pin down what the product must do, who it is for and what is out of scope. It ends as a BRD everyone signs off on.",
+    with: ["Client", "PM", "Business"],
   },
   {
     n: "02",
-    title: "Write it down",
-    body: "Before any pixels: a BRD, an MVP scope everyone signs off on, and a roadmap that says what we're not building yet. This is where a lot of designers stop being invited to the room. I like the room.",
+    title: "Research",
+    body: "User interviews, competitor teardowns and watching how people do the job today. Most design problems turn out to be unclear-requirement problems.",
+    with: ["Users", "PM"],
   },
   {
     n: "03",
-    title: "Design",
-    body: "Flows, then wireframes, then high-fidelity UI on top of a design system, so screen 40 looks like it belongs with screen 4. Prototypes go in front of people early.",
+    title: "Flows & structure",
+    body: "User flows and information architecture, so every screen has a reason to exist before anything gets drawn.",
+    with: ["PM", "Developers"],
   },
   {
     n: "04",
-    title: "Ship it",
-    body: "I write React, Next.js and Tailwind, so handoff is a conversation in the pull request, not a 60-page spec. What gets built is what got designed.",
+    title: "Wireframes",
+    body: "Low-fidelity layouts to agree on structure fast. They are cheap to change, so the arguments happen here, not in high fidelity.",
+    with: ["PM", "Client"],
+  },
+  {
+    n: "05",
+    title: "UI design",
+    body: "High-fidelity UI on a design system: components, colour, type and every state, so screen 40 still looks like screen 4.",
+    with: ["Design team"],
+  },
+  {
+    n: "06",
+    title: "Prototype",
+    body: "Clickable prototypes of the key flows, for client demos, sign-off and testing.",
+    with: ["Client", "Stakeholders"],
+  },
+  {
+    n: "07",
+    title: "Usability testing",
+    body: "Real people try real tasks. I watch where they hesitate, fix it and test again before anything goes to development.",
+    with: ["Users", "QA"],
+  },
+  {
+    n: "08",
+    title: "Handoff & build",
+    body: "Specs, components and design reviews with the developers. I read React and Next.js, so handoff is a conversation, and I check the build against the design before release.",
+    with: ["Developers", "QA"],
+  },
+  {
+    n: "09",
+    title: "Launch & improve",
+    body: "After launch I keep listening. Client feedback, support tickets and usage turn into fixes, revamps and the next version.",
+    with: ["Client", "Support", "Marketing"],
   },
 ];
+
+/** Work outside the product screens. */
+export const beyond = {
+  title: "And the things that sell it",
+  body: "A product still has to reach people. I design the launch side too, so the product and its marketing look like one brand.",
+  items: [
+    "Landing pages",
+    "Brand identities",
+    "Social campaigns",
+    "Pitch & investor decks",
+    "Brochures & print",
+    "Trade-show material",
+  ],
+};
 
 export const history = [
   {
     when: "Dec 2025 → now",
     title: "UI/UX Engineer",
     where: "Qriomatrix Technologies, Colombo",
-    note: "Owning products end to end: research, BRDs, MVP scope and roadmaps through to UI and design systems, across SaaS, AI, marketplace and enterprise products.",
+    note: "The product designer on most projects: requirements, research, UX and UI, testing, developer handoff and the marketing that launches them, across SaaS, AI, marketplace and enterprise products.",
     current: true,
   },
   {

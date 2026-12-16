@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "seal": "node scripts/seal-cases.mjs"
   },
   "dependencies": {
     "lenis": "^1.3.29",

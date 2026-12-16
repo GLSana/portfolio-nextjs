@@ -209,7 +209,7 @@ export function Hero() {
           className="mt-16 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
         >
           <p className="max-w-md text-xl leading-snug tracking-tight text-ink-2 sm:text-2xl">
-            UI/UX engineer at {profile.company}. I turn messy business ideas into products people get on the{" "}
+            Product designer at {profile.company}. I turn messy business ideas into products people get on the{" "}
             <span className="relative whitespace-nowrap text-ink">
               first try
               <svg viewBox="0 0 120 12" className="absolute -bottom-2 left-0 w-full text-orange" aria-hidden>

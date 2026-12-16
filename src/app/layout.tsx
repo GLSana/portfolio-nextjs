@@ -15,7 +15,7 @@ const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat", display: "s
 
 const title = `${profile.name}, ${profile.role}`;
 const description =
-  "UI/UX engineer and product strategist from Sri Lanka. Research, BRDs, MVP scope, interfaces and the code that ships them.";
+  "Product designer from Sri Lanka. Requirements, research, UX and UI, testing, handoff and the marketing that launches the product.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
