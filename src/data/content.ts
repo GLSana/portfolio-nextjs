@@ -284,17 +284,18 @@ export const beyond = {
 
 export const history = [
   {
-    when: "2026",
-    title: "UI/UX Competition Evaluator",
-    where: "NEXUS 2026, University of Moratuwa",
-    note: "Invited to evaluate university teams' UI/UX design work in the NEXUS 2026 competition.",
-  },
-  {
     when: "Dec 2025 → now",
     title: "UI/UX Engineer",
     where: "Qriomatrix Technologies, Colombo",
     note: "The product designer on most projects: requirements, research, UX and UI, testing, developer handoff and the marketing that launches them, across SaaS, AI, marketplace and enterprise products.",
     current: true,
+  },
+  {
+    when: "2026 → now",
+    title: "Product Strategist",
+    where: "Oceanus Tours, side project",
+    note: "Alongside Qriomatrix: built the brand and logo, designed the website homepage and lead product and marketing strategy for a Sri Lankan tour operator.",
+    parallel: true,
   },
   {
     when: "May → Dec 2025",
@@ -318,6 +319,12 @@ export const education = {
 };
 
 export const awards = [
+  {
+    when: "2026",
+    title: "NEXUS 2026",
+    place: "Evaluator",
+    where: "UI/UX competition, University of Moratuwa",
+  },
   {
     when: "Nov 2023",
     title: "BITCODE V 4.0",

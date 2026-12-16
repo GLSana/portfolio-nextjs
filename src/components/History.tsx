@@ -34,7 +34,7 @@ export function History() {
             >
               <span
                 className={`absolute left-0 top-2 size-[15px] rounded-full border-[3px] border-paper ${
-                  h.current ? "bg-select ring-4 ring-select/20" : "bg-ink/25 group-hover:bg-ink"
+                  h.current || h.parallel ? "bg-select ring-4 ring-select/20" : "bg-ink/25 group-hover:bg-ink"
                 } transition-colors`}
                 aria-hidden
               />
@@ -44,6 +44,11 @@ export function History() {
                   {h.current && (
                     <span className="rounded-[4px] bg-select px-1.5 py-0.5 text-[11px] font-medium text-white">
                       Current version
+                    </span>
+                  )}
+                  {h.parallel && (
+                    <span className="rounded-[4px] px-1.5 py-0.5 text-[11px] font-medium text-select ring-1 ring-select">
+                      Running in parallel
                     </span>
                   )}
                 </div>
@@ -68,7 +73,7 @@ export function History() {
             </div>
           </div>
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-ink-3">Awards</p>
+            <p className="font-mono text-xs uppercase tracking-wider text-ink-3">Awards &amp; recognition</p>
             <ul className="mt-4 space-y-3">
               {awards.map((a) => (
                 <li key={a.title} className="rounded-2xl border border-ink/15 bg-white p-5">
