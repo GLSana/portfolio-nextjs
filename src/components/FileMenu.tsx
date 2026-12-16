@@ -169,6 +169,9 @@ export function ShareButton() {
 
 const subject = encodeURIComponent("Hiring: product designer role");
 const body = encodeURIComponent("Hi Akila,\n\nI saw your portfolio and would like to talk about ");
+/** Gmail in the browser: works even when no mail app is set up. */
+export const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}&su=${subject}&body=${body}`;
+export const mailtoHref = `mailto:${profile.email}?subject=${subject}&body=${body}`;
 
 /** "Hire me": ways to get in touch that work even without a mail app set up. */
 export function HireMenu() {
@@ -201,13 +204,13 @@ export function HireMenu() {
             role="menuitem"
             tabIndex={-1}
             className={item}
-            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}&su=${subject}&body=${body}`}
+            href={gmailHref}
             target="_blank"
             rel="noreferrer"
           >
             Write in Gmail <span className="text-[12px] text-white/45">↗</span>
           </a>
-          <a role="menuitem" tabIndex={-1} className={item} href={`mailto:${profile.email}?subject=${subject}&body=${body}`}>
+          <a role="menuitem" tabIndex={-1} className={item} href={mailtoHref}>
             Open in mail app <span className="text-[12px] text-white/45">✉</span>
           </a>
           <button type="button" role="menuitem" tabIndex={-1} className={item} onClick={copyEmail}>

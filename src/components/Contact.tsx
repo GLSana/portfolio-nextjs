@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import { profile } from "@/data/content";
 import { LocalTime } from "./LocalTime";
+import { gmailHref, mailtoHref } from "./FileMenu";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -42,7 +43,7 @@ export function Contact() {
 
       <div className="wrap pt-20 sm:pt-28">
         <p className="font-hand text-3xl">got a product idea, a messy flow, or a role to fill?</p>
-        <a href={`mailto:${profile.email}`} data-cursor="Write to me" className="group mt-2 block">
+        <a href={gmailHref} target="_blank" rel="noreferrer" data-cursor="Write in Gmail" className="group mt-2 block">
           <h2 className="display flex items-end gap-[0.1em] text-[clamp(4.5rem,19vw,19rem)] font-extrabold">
             <span className="relative overflow-hidden py-[0.1em]">
               <span className="block whitespace-nowrap transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[120%]">
@@ -69,8 +70,16 @@ export function Contact() {
           <div>
             <p className="text-sm text-ink/60">Email</p>
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <a href={`mailto:${profile.email}`} className="text-xl font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+              <a href={mailtoHref} className="text-xl font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                 {profile.email}
+              </a>
+              <a
+                href={gmailHref}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-ink hover:bg-ink hover:text-lime"
+              >
+                Gmail ↗
               </a>
               <button
                 type="button"
