@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { profile } from "@/data/content";
 import { LocalTime } from "./LocalTime";
-import { FileMenu, ShareButton } from "./FileMenu";
+import { FileMenu, HireMenu, ShareButton } from "./FileMenu";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -179,13 +179,7 @@ export function Hero() {
           <span className="hidden sm:block">
             <ShareButton />
           </span>
-          <a
-            href={`mailto:${profile.email}`}
-            data-cursor="Say hi"
-            className="rounded-md bg-select px-3 py-1.5 text-[13px] font-medium text-white transition hover:brightness-110"
-          >
-            Hire me
-          </a>
+          <HireMenu />
         </div>
       </header>
 
