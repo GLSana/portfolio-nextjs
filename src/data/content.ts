@@ -15,7 +15,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/akila-santhush-6095631bb/",
   site: "https://akilasanthush.vercel.app",
   // Drop a PDF in /public and set e.g. "/Akila_Santhush_CV.pdf" to show a CV link.
-  resumeUrl: "",
+  resumeUrl: "/Akila_Santhush_CV.pdf",
   available: true,
 };
 
@@ -157,6 +157,20 @@ const secondSet: Project[] = [
     bg: "#F6B6D8",
     fg: "#3A0B25",
     accent: "#FFFFFF",
+  },
+  {
+    slug: "oceanus-tours",
+    name: "Oceanus Tours",
+    kind: "Travel brand",
+    company: "Side project",
+    year: "2026",
+    line: "Brand, homepage design and product strategy for a Sri Lankan tour operator selling to European travellers.",
+    role: ["Brand identity", "Web design", "Product strategy"],
+    device: "browser",
+    bg: "#023E8A",
+    fg: "#FFFFFF",
+    accent: "#EDC531",
+    image: "/work/oceanus/hero.jpg",
   },
   {
     slug: "qrio-ewings",

@@ -10,6 +10,7 @@
  */
 import fs from "node:fs";
 import { hasSealed, readSealedData } from "./sealed";
+import { publicCases } from "@/data/public-cases";
 import path from "node:path";
 import type { Project } from "@/data/content";
 
@@ -43,6 +44,8 @@ export type ChatStory = {
 
 export type CaseStudy = {
   /** Which page design to use. Default: cover + decisions. */
+  /** Own, already-public work: no password, lives in the repo. */
+  public?: boolean;
   layout?: "chat";
   chat?: ChatStory;
   slug: string;
@@ -124,6 +127,9 @@ function load(): PrivateData {
   } catch {
     out = { cases: [] };
   }
+  // Public case studies are always there, even without the private data.
+  const own = new Set(out.cases.map((c) => c.slug));
+  out = { ...out, cases: [...out.cases, ...publicCases.filter((c) => !own.has(c.slug))] };
   cache = out;
   return out;
 }

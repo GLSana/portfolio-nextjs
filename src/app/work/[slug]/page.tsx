@@ -64,7 +64,7 @@ export default async function CasePage({
   const c = getCase(slug);
   if (!c) notFound();
 
-  if (!(await isUnlocked())) {
+  if (!c.public && !(await isUnlocked())) {
     const { wrong } = await searchParams;
     return (
       <Gate name={c.name} kind={c.kind} canvas={c.brand.canvas} ink={c.brand.ink} next={`/work/${c.slug}`} wrong={wrong === "1"} />
@@ -107,7 +107,11 @@ export default async function CasePage({
           </Link>
           <span className="truncate font-medium">{c.name}</span>
         </div>
-        <span className="rounded-md border border-orange px-2 py-0.5 text-[12px] font-medium text-orange">Shared privately</span>
+        {c.public ? (
+          <span className="rounded-md border border-ink/20 px-2 py-0.5 text-[12px] font-medium text-ink-2">Side project</span>
+        ) : (
+          <span className="rounded-md border border-orange px-2 py-0.5 text-[12px] font-medium text-orange">Shared privately</span>
+        )}
       </header>
 
       <main className="overflow-x-clip bg-paper">
