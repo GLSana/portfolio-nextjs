@@ -8,21 +8,19 @@ import { Process } from "@/components/Process";
 import { History } from "@/components/History";
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
-import { getCases, getFeaturedOrder, getPrivateCards, isLaunched } from "@/lib/cases";
-import { isUnlocked } from "@/lib/access";
+import { getCases, getFeaturedOrder, getPrivateCards } from "@/lib/cases";
 
-export default async function Home() {
-  // Private case data (decrypted from /sealed on Vercel). Until a visitor enters the
-  // password, only products that are already live show their screenshots.
-  const unlocked = await isUnlocked();
+export default function Home() {
+  // Case data (decrypted from /sealed on Vercel). Every project shows on the home page;
+  // the case study pages themselves ask for the password.
   const cases = getCases();
   const caseSlugs = cases.map((c) => c.slug);
   const cardImages = Object.fromEntries(
     cases
-      .filter((c) => c.cardImage && (unlocked || isLaunched(c)))
+      .filter((c) => c.cardImage)
       .map((c) => [c.slug, { image: c.cardImage as string, device: c.cardDevice }]),
   );
-  const extra = getPrivateCards().map((p) => (unlocked ? p : { ...p, image: undefined }));
+  const extra = getPrivateCards();
   const featuredOrder = getFeaturedOrder();
 
   return (

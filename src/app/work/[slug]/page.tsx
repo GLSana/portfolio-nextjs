@@ -64,7 +64,7 @@ export default async function CasePage({
   const c = getCase(slug);
   if (!c) notFound();
 
-  if (!c.public && !(await isUnlocked())) {
+  if (!(await isUnlocked())) {
     const { wrong } = await searchParams;
     return (
       <Gate name={c.name} kind={c.kind} canvas={c.brand.canvas} ink={c.brand.ink} next={`/work/${c.slug}`} wrong={wrong === "1"} />

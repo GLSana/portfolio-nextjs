@@ -134,11 +134,11 @@ function load(): PrivateData {
   return out;
 }
 
-/** Original /cases/... paths that anyone may load: cover images of products that are already live. */
+/** Original /cases/... paths that anyone may load: the cover image of every project (home page cards). */
 export function publicMedia(): Set<string> {
   const set = new Set<string>();
   for (const c of load().cases) {
-    if (!isLaunched(c) || !c.cardImage) continue;
+    if (!c.cardImage) continue;
     set.add(c.cardImage.replace(/^\/media\//, "/cases/"));
   }
   return set;
