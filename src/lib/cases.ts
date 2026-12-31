@@ -42,7 +42,106 @@ export type ChatStory = {
   }[];
 };
 
+/**
+ * One section of a case study. Every project uses the same sections in the same order:
+ * the short version, colour and type, then 3 to 5 screens (problem + decision).
+ */
+export type CaseSection = {
+  id: string;
+  title: string;
+  /** The short version: three label and text pairs. */
+  short?: [string, string][];
+  /** For a screen: what was wrong, and what I decided. One sentence or two each. */
+  problem?: string;
+  decision?: string;
+  body?: string[];
+  /** wide: full width screens, panel: one tall cut-out, phones: three in a row, pages: three cards or printed pages, pair: two phones beside the text. */
+  kind?: "wide" | "panel" | "phones" | "pages" | "pair";
+  shots?: Frame[];
+  colours?: { name: string; hex: string; ink: string; share: number }[];
+  /** `image`: a cut-out from the real screen, for fonts that cannot be loaded here. */
+  type?: { family: string; use: string; css: string; weight: number; sample: string; image?: Frame }[];
+  caption?: string;
+};
+
+/** What every case study page has. `line` is the big headline. */
+type StoryBase = {
+  line: string;
+  logo: Frame;
+  facts: [string, string][];
+  sections: CaseSection[];
+  about: { title: string; body: string[] };
+};
+
+/** Told by a real timer that tracks the reader. */
+export type TimerStory = StoryBase & {
+  kind: "timer";
+  /** Name of the first timesheet entry. */
+  heroEntry: string;
+  /** Inline SVG, so its parts can move. */
+  mascot: string;
+  sheet: { title: string; body: string; you: string };
+  mine: { title: string; total: string; rows: { day: string; time: string; minutes: number }[]; note: string };
+};
+
+/** A cable plugs into the phone, then phones park in charging bays. */
+export type ChargeStory = StoryBase & {
+  kind: "charge";
+  before: Frame;
+  after: Frame;
+  bays: { title: string; body: string; items: { name: string; text: string; shot: Frame }[] };
+};
+
+/** A shop shutter opens on the page, then the reader slides between two versions of a busy day. */
+export type ShopStory = StoryBase & {
+  kind: "shop";
+  screen: Frame;
+  /** The logo in one colour, painted on the shutter. */
+  sign: Frame;
+  slider: { title: string; body: string; label: string; before: Frame; after: Frame; beforePhone: Frame; afterPhone: Frame };
+};
+
+/** Two people and the platform between them, on one line taken from the logo. They come together in eight steps. */
+export type MeetStory = StoryBase & {
+  kind: "meet";
+  people: [string, string, string];
+  /** `who`: 0 the fan, 1 the platform, 2 the dream person, 3 everyone. */
+  steps: { title: string; body: string; items: { who: number; text: string }[] };
+};
+
+/** A lesson video that only makes sense with the key. */
+export type KeyStory = StoryBase & {
+  kind: "key";
+  video: Frame;
+  /** `at`: where the video sits on the screen, in percent: left, top, width, height. */
+  lock: { title: string; body: string; on: string; off: string; screen: Frame; at: [number, number, number, number] };
+};
+
+/** A car that drives in, comes apart and goes up on a lift. */
+export type WheelsStory = StoryBase & {
+  kind: "wheels";
+  pick: { title: string; body: string; items: { name: string; text: string }[] };
+};
+
+/** The logo as a sunrise: sea, sun, circle and bird come together. */
+export type SunStory = StoryBase & {
+  kind: "sun";
+  rise: { title: string; body: string; label: string; steps: [string, string][] };
+};
+
+/** A name made of two words, and a profile that hangs like a site pass. */
+export type PassStory = StoryBase & {
+  kind: "pass";
+  /** The two Sinhala words, how they sound and what they mean. */
+  words: { text: string; sound: string; meaning: string }[];
+  pass: { title: string; body: string; points: [string, string][]; swing: string; shot: Frame };
+};
+
+export type Story = SunStory | PassStory | TimerStory | ChargeStory | ShopStory | MeetStory | KeyStory | WheelsStory;
+
 export type CaseStudy = {
+  /** A page with its own creative world. Replaces the standard sections between the header and the footer. */
+  story?: Story;
   /** Which page design to use. Default: cover + decisions. */
   /** Own, already-public work: no password, lives in the repo. */
   public?: boolean;

@@ -1,0 +1,42 @@
+/* Only what belongs to this project: the line with three people.
+   Crimson is only for the people. Everything else comes from shared/CaseParts. */
+.root { --paper: #fafafa; --ink: #18181a; --soft: #5b5b61; --accent: #c40034; }
+
+.stage { overflow: hidden; }
+.hero { justify-content: space-between; gap: clamp(2rem, 5svh, 4rem); padding-bottom: clamp(1.5rem, 4svh, 3rem); }
+.hero h1 { grid-column: 4 / -1; max-width: 7.2em; }
+
+.line svg { display: block; overflow: visible; }
+.line path, .small path { fill: none; stroke: var(--accent); }
+.line circle, .small circle { fill: var(--accent); }
+.line [data-mid] path, .small [data-mid] path { stroke: var(--ink); }
+.line [data-mid] circle, .small [data-mid] circle { fill: var(--ink); }
+.line text { fill: var(--ink); font-size: clamp(1rem, 1.45vw, 1.375rem); font-weight: 500; text-anchor: middle; }
+.line[data-dark] [data-mid] path { stroke: #fff; }
+.line[data-dark] [data-mid] circle, .line[data-dark] text { fill: #fff; }
+.line[data-dark] path { stroke: #f0164f; }
+.line[data-dark] circle { fill: #f0164f; }
+.small { width: 8rem; }
+.small svg { display: block; }
+
+/* ---------- the moment ---------- */
+.moment { overflow: hidden; }
+.moment .line { margin-top: clamp(3rem, 6vw, 5.5rem); }
+.now { grid-column: 4 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; min-height: 5.5rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.now p { max-width: 15em; font-family: var(--font-display); font-variation-settings: "opsz" 96; font-size: clamp(1.75rem, 3.2vw, 3rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.045em; }
+.now button { flex: none; min-width: 9.5rem; padding: 0.95rem 1.4rem; border-radius: 0.6rem; background: #fff; color: var(--ink); font-size: 1.0625rem; font-weight: 600; cursor: pointer; }
+.now button:hover { background: var(--accent); color: #fff; }
+.steps { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.steps button { width: 100%; padding: 0.7rem 0; border: 1.5px solid #6d6d74; border-radius: 0.6rem; color: #fff; font-size: 1.0625rem; font-weight: 600; cursor: pointer; }
+.steps button[data-on] { border-color: var(--accent); background: var(--accent); }
+.steps button[aria-current] { border-color: #fff; }
+.steps button:hover { border-color: #fff; }
+
+@media (max-width: 1023px) {
+  .hero { min-height: 0; row-gap: 4rem; }
+  .root .hero h1, .now, .steps { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .now { flex-direction: column; align-items: stretch; min-height: 11.5rem; justify-content: space-between; }
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

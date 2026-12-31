@@ -1,0 +1,61 @@
+/* Only what belongs to this project: the car.
+   Blue is only for the car and the choice. Everything else comes from shared/CaseParts. */
+.root { --paper: #f7f7f7; --ink: #09090b; --soft: #55555c; --accent: #1c4cd4; }
+
+/* ---------- the car ---------- */
+.car { display: block; width: 100%; height: auto; overflow: visible; }
+.car path { stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.car [data-spin] path { stroke: none; }
+.car [data-part], .car [data-car], .car [data-lift] { transition: transform 0.9s cubic-bezier(0.6, 0, 0.15, 1); }
+.car [data-lift] { transform: translateY(60px); opacity: 0; }
+
+/* ---------- hero ---------- */
+.stage { overflow: hidden; }
+.hero { gap: clamp(1.5rem, 4svh, 3rem); padding-bottom: 0; }
+.stage .hero { min-height: calc(100svh - 4.5rem); }
+.hero h1 { grid-column: 4 / -1; max-width: 8.4em; }
+.drive { width: min(100%, 112svh); margin-left: auto; margin-bottom: -2px; transform: translateX(-130%); }
+.drive[data-here] { transform: none; transition: transform 2.2s cubic-bezier(0.16, 0.8, 0.3, 1); }
+.drive [data-spin] { transform: rotate(-900deg); }
+.drive[data-here] [data-spin] { transform: none; transition: transform 2.2s cubic-bezier(0.16, 0.8, 0.3, 1); }
+.road { height: 1.5rem; background: var(--ink); }
+
+/* ---------- beside the story: a short trip ---------- */
+.trip { width: 11rem; padding-right: 5.5rem; border-bottom: 4px solid var(--ink); }
+.trip .car path { stroke-width: 9; }
+
+/* ---------- the moment: one car, three states ---------- */
+.moment { overflow: hidden; }
+.picks { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 2.5rem; }
+.picks button { padding: 1.1rem 1.25rem 1.2rem; border: 1.5px solid #fff; border-radius: 0.75rem; text-align: left; font-size: 1.0625rem; line-height: 1.4; color: #fff; cursor: pointer; }
+.picks b { display: block; margin-bottom: 0.3rem; font-size: 1.375rem; letter-spacing: -0.02em; }
+.picks button:hover { background: #fff; color: var(--ink); }
+.picks button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.garage { --ink: #09090b; width: min(100%, 60rem); margin: clamp(7rem, 13vw, 12rem) auto clamp(2rem, 5vw, 5rem); }
+.garage .car path { stroke: #fff; }
+.garage [data-part="base"] path { fill: #fff; }
+.garage circle:first-child { stroke: #fff; stroke-width: 5; }
+.car[data-state="apart"] [data-part="roof"] { transform: translateY(-105px); }
+.car[data-state="apart"] [data-part="rear"] { transform: translate(-105px, -18px); }
+.car[data-state="apart"] [data-part="door1"] { transform: translate(-30px, -18px); }
+.car[data-state="apart"] [data-part="door2"] { transform: translate(30px, -18px); }
+.car[data-state="apart"] [data-part="front"] { transform: translate(105px, -18px); }
+.car[data-state="apart"] [data-part="wheel1"] { transform: translate(-105px, 92px) rotate(0); }
+.car[data-state="apart"] [data-part="wheel2"] { transform: translate(105px, 92px); }
+.car[data-state="apart"] [data-part="base"] { transform: translateY(46px); }
+.car[data-state="lift"] [data-car] { transform: translateY(-110px); }
+.car[data-state="lift"] [data-lift] { transform: translateY(-110px); opacity: 1; }
+
+@media (max-width: 1023px) {
+  .stage .hero { min-height: 0; row-gap: 3.5rem; }
+  .root .hero h1, .picks { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .road { height: 1rem; }
+  .picks { grid-template-columns: 1fr; gap: 0.75rem; }
+  .garage { width: 78%; margin-top: 6.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drive, .drive[data-here], .drive [data-spin] { transform: none; transition: none; }
+  .car [data-part], .car [data-car], .car [data-lift] { transition: none; }
+}

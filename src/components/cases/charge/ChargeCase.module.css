@@ -1,0 +1,58 @@
+/* Only what belongs to this project: the cable, the battery and the four bays.
+   Cyan is only for the cable and the charge. Everything else comes from shared/CaseParts. */
+.root { --paper: #f4f4f5; --ink: #09090b; --soft: #52525c; --accent: #00b8db; }
+
+/* ---------- hero ---------- */
+.stage { position: relative; overflow: hidden; }
+.hero { position: relative; z-index: 1; }
+.heroMid { flex: 1; align-items: center; padding-top: 1.5rem; padding-bottom: clamp(6.5rem, 15svh, 9rem); }
+.heroMid h1 { max-width: none; }
+.heroMid h1 span { display: block; }
+.phone { grid-column: 10 / -1; justify-self: end; position: relative; width: min(100%, 28.5svh); }
+.screen { position: relative; overflow: hidden; border: 1.5px solid var(--ink); border-radius: 12.5% / 5.8%; background: #e4e4e7; }
+.screen img { display: block; width: 100%; height: auto; }
+.screen img + img { position: absolute; inset: 0; }
+.off { clip-path: inset(100% 0 0 0); }
+.live { animation: charge 0.7s cubic-bezier(0.65, 0, 0.35, 1) 1.75s both; }
+@keyframes charge { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+/* The plug: a tip that goes into the phone and a grip that holds the cable. */
+.plug { position: absolute; top: 100%; left: 50%; width: 3.25rem; margin-left: -1.625rem; }
+.plug i { display: block; width: 1.5rem; height: 0.7rem; margin-inline: auto; background: var(--ink); }
+.plug b { display: block; height: 2.6rem; border-radius: 0.4rem 0.4rem 0.9rem 0.9rem; background: var(--ink); }
+.cable { position: absolute; inset: 0; pointer-events: none; }
+.cable path { fill: none; stroke: var(--accent); stroke-width: 20; stroke-linejoin: round; stroke-dasharray: 1; animation: run 1.7s cubic-bezier(0.5, 0, 0.2, 1) both; }
+@keyframes run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ---------- battery beside the story ---------- */
+.battery { display: flex; align-items: center; gap: 0.3rem; height: 3.25rem; }
+.battery i { width: 0.8rem; height: 100%; border-radius: 1rem; background: #d4d4d8; transition: background-color 0.25s; }
+.battery i[data-on] { background: var(--accent); }
+.battery b { width: 0.8rem; height: 1.4rem; border-radius: 1rem; background: #d4d4d8; }
+
+/* ---------- the moment ---------- */
+.bays { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(3rem, 6vw, 5.5rem); border-right: 8px solid #fff; overflow: hidden; }
+.bays figure { margin: 0; border-left: 8px solid #fff; padding: clamp(1rem, 2.4vw, 2.25rem) clamp(1rem, 2.8vw, 2.75rem) 0; }
+.bays img { display: block; width: 100%; height: auto; border-radius: 12.5% / 5.8%; transform: translateY(115%); }
+.bays[data-parked] img { transform: none; transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
+.bays figure:nth-child(2) img { transition-delay: 0.14s; }
+.bays figure:nth-child(3) img { transition-delay: 0.28s; }
+.bays figure:nth-child(4) img { transition-delay: 0.42s; }
+.bays figcaption { padding: clamp(1.25rem, 2.4vw, 2.25rem) 0 0.25rem; font-size: 1.0625rem; line-height: 1.4; color: #d4d4d8; }
+.bays figcaption b { display: block; margin-bottom: 0.5rem; font-family: var(--font-display); font-variation-settings: "opsz" 96; font-size: clamp(1.75rem, 3.5vw, 3.4rem); line-height: 1; letter-spacing: -0.05em; color: #fff; }
+
+@media (max-width: 1023px) {
+  .hero { min-height: 0; }
+  .heroMid { row-gap: 2.5rem; padding-top: 3rem; padding-bottom: 8.5rem; }
+  .phone { grid-column: 1 / -1; justify-self: center; width: min(66vw, 20rem); }
+  .cable path { stroke-width: 16; }
+}
+@media (max-width: 767px) {
+  .bays { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; border-right-width: 5px; }
+  .bays figure { border-left-width: 5px; padding-inline: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live, .cable path { animation: none; }
+  .cable path { stroke-dashoffset: 0; }
+  .bays img, .bays[data-parked] img { transform: none; transition: none; }
+}

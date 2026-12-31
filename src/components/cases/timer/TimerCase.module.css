@@ -1,0 +1,62 @@
+/* Only what belongs to this project: the hero, the timesheet beside the story and the one moment.
+   Everything else comes from shared/CaseParts. Lime is only for the running timer and the longest entry. */
+.root { --paper: #f8f7f1; --ink: #0d100e; --soft: #505851; --accent: #7df162; --lime: #7df162; }
+
+/* ---------- hero ---------- */
+.heroMid { flex: 1; align-items: end; }
+.heroMascot { grid-column: 10 / -1; justify-self: end; width: min(118%, 41svh); margin-bottom: -0.4vw; }
+.heroMascot svg, .sheetMascot svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* Five characters of DM Mono are 3em wide, so the clock always fills the page exactly. */
+.digits { display: flex; justify-content: space-between; margin-inline: -0.032em -0.065em; font-family: var(--tc-mono), ui-monospace, monospace; font-size: min(calc((100vw - 2 * clamp(1rem, 3.5vw, 3rem)) / 2.95), 30.5rem, 51svh); font-weight: 500; line-height: 0.76; letter-spacing: 0; }
+.digits span { display: block; width: 0.6em; text-align: center; }
+.digits span:nth-child(3) { width: 0.42em; }
+.digits[data-long] { font-size: min(calc((100vw - 2 * clamp(1rem, 3.5vw, 3rem)) / 4.4), 20rem); }
+.digits[data-long] span:nth-child(3) { width: 0.6em; }
+
+/* ---------- timesheet beside the story ---------- */
+.sideTotal { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-family: var(--tc-mono), monospace; font-size: clamp(2.25rem, 3.4vw, 3.25rem); line-height: 1; letter-spacing: -0.04em; }
+.sideTotal button, .bar button { display: grid; flex: none; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: 999px; background: var(--lime); color: var(--ink); cursor: pointer; }
+.sideTotal button:hover, .bar button:hover { background: var(--ink); color: var(--lime); }
+.entries { margin: 1.5rem 0 0; padding: 0; list-style: none; font-size: 1.0625rem; }
+.entries li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; color: var(--soft); }
+.entries li span { font-family: var(--tc-mono), monospace; font-size: 1rem; }
+.entries li[data-on] { color: var(--ink); font-weight: 700; }
+.entries li[data-on] span { padding-inline: 0.4rem; margin-right: -0.4rem; background: var(--lime); border-radius: 0.3rem; font-weight: 500; }
+.entries a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- the moment ---------- */
+.sheet { margin-top: var(--space); padding-block: var(--space); background: var(--ink); color: var(--paper); }
+.sheet > div { row-gap: clamp(3rem, 6vw, 5.5rem); }
+.sheetMascot { grid-column: 1 / 4; width: 82%; align-self: start; }
+.sheetHead { grid-column: 4 / -1; }
+.sheetHead > p { margin-top: 1.5rem; max-width: 36rem; font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.45; }
+.you { grid-column: 1 / 6; }
+.me { grid-column: 7 / -1; }
+.you h3, .me h3 { margin: 0; font-size: 1.375rem; font-weight: 600; }
+.total { margin: 0.35rem 0 0 -0.04em; font-family: var(--tc-mono), monospace; font-size: clamp(3.6rem, 8.6vw, 8.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.05em; word-spacing: -0.28em; white-space: nowrap; }
+.you .total { color: var(--lime); }
+.you ul, .me ul { margin: clamp(1.75rem, 3vw, 2.75rem) 0 0; padding: 0; list-style: none; }
+.you li, .me li { display: grid; grid-template-columns: 1fr auto; gap: 0.55rem 1rem; padding-bottom: 1.35rem; font-size: 1.1875rem; line-height: 1.2; }
+.you li b, .me li b { font-family: var(--tc-mono), monospace; font-weight: 400; }
+.you li i, .me li i { grid-column: 1 / -1; height: 0.5rem; background: #6f7770; transform-origin: 0 50%; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.you li[data-top] i { background: var(--lime); }
+.me li i, .me li[data-top] i { background: var(--paper); }
+.note { margin-top: 0.75rem; max-width: 34rem; font-size: 1.0625rem; line-height: 1.45; color: #c9ccc4; }
+
+/* ---------- phone bar ---------- */
+.bar { display: none; }
+
+@media (max-width: 1023px) {
+  .sheetHead, .you, .me { grid-column: 1 / -1; }
+  .heroMid { align-content: end; align-items: end; row-gap: 1rem; padding-top: 2.5rem; }
+  .root .h1 { align-self: end; font-size: clamp(2.6rem, min(13.4vw, 8.4svh), 6.75rem); }
+  .heroMascot { grid-column: 6 / -1; width: min(100%, 34svh); margin-bottom: 0; }
+  .sheetMascot { grid-column: 1 / 7; width: 100%; }
+  .me { margin-top: 1rem; }
+  .bar { position: fixed; z-index: 45; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); left: 1rem; display: flex; align-items: center; gap: 0.9rem; padding: 0.4rem 0.4rem 0.4rem 1.2rem; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 1rem; visibility: hidden; transform: translateY(150%); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s; }
+  .bar[data-show] { visibility: visible; transform: none; }
+  .bar span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar b { font-family: var(--tc-mono), monospace; font-size: 1.125rem; font-weight: 500; }
+  .bar button:hover { background: var(--lime); color: var(--ink); }
+}
+

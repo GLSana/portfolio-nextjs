@@ -1,0 +1,47 @@
+/* Only what belongs to this project: the two words of the name and the site pass.
+   Yellow is only for the name, the strap and the bricks. Everything else comes from shared/CaseParts. */
+.root { --paper: #fafaf9; --ink: #1c1917; --soft: #57534e; --accent: #facc15; }
+
+/* ---------- hero ---------- */
+.hero { justify-content: space-between; gap: clamp(2rem, 5svh, 4rem); padding-bottom: clamp(1.5rem, 4svh, 3rem); }
+.hero h1 { grid-column: 4 / -1; max-width: 8.6em; }
+.words { display: grid; grid-template-columns: 37fr 63fr; --size: min(12.6vw, 26svh, 12.6rem); }
+.words > div { transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1); }
+.words > div:first-child { transform: translateX(-1.4vw) rotate(-2.2deg); }
+.words > div:last-child { transform: translateX(1.4vw) rotate(1.6deg); }
+.words[data-joined] > div { transform: none; }
+.words b { display: grid; height: calc(var(--size) * 1.5); place-items: center; padding-top: 0.06em; border: 1.5px solid var(--ink); background: var(--accent); font-family: var(--pc-stick), sans-serif; font-size: var(--size); font-weight: 700; line-height: 1; white-space: nowrap; }
+.words > div:last-child b { border-left: 0; background: var(--ink); color: var(--accent); }
+.words p { max-width: 24rem; margin-top: 1rem; padding-right: 1rem; font-size: clamp(1rem, 1.3vw, 1.25rem); line-height: 1.4; }
+.words strong { font-weight: 700; }
+
+/* ---------- the moment ---------- */
+.moment { overflow: hidden; }
+.text { grid-column: 4 / 9; }
+.body { margin-top: 1.5rem; font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.45; }
+.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem var(--gap); margin: clamp(2.5rem, 4vw, 3.5rem) 0 0; font-size: 1.0625rem; line-height: 1.4; }
+.points dt { font-weight: 700; color: var(--accent); }
+.points dd { margin: 0.25rem 0 0; color: #e7e5e4; }
+.again { margin-top: clamp(2.5rem, 4vw, 3.5rem); padding: 0.95rem 1.4rem; border-radius: 0.6rem; background: #fff; color: var(--ink); font-size: 1.0625rem; font-weight: 600; cursor: pointer; }
+.again:hover { background: var(--accent); }
+.hang { grid-column: 9 / -1; margin-top: calc(-1 * var(--space)); }
+.pass { width: min(100%, 23rem); margin-inline: auto; transform-origin: 50% 0; }
+.pass[data-swing] { animation: swing 4.2s cubic-bezier(0.37, 0, 0.63, 1) both; }
+@keyframes swing { 0% { transform: rotate(9deg); } 16% { transform: rotate(-7deg); } 34% { transform: rotate(5deg); } 52% { transform: rotate(-3.2deg); } 70% { transform: rotate(1.8deg); } 86% { transform: rotate(-0.7deg); } 100% { transform: none; } }
+.strap { display: block; width: 2.5rem; height: calc(var(--space) + 1.5rem); margin-inline: auto; background: var(--accent); }
+.clip { position: relative; z-index: 1; display: block; width: 1.1rem; height: 2.9rem; margin: -0.35rem auto -1.75rem; border: 4px solid #d6d3d1; border-radius: 0.6rem; }
+.card { overflow: hidden; border-radius: 1.4rem; background: #fff; padding: 1.1rem 1.5rem 1.5rem; }
+.card > i { display: block; width: 4.25rem; height: 0.85rem; margin: 0 auto 1.4rem; border-radius: 1rem; background: var(--ink); }
+.card img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 1023px) {
+  .hero { min-height: 0; row-gap: 3.5rem; }
+  .root .hero h1, .text, .hang { grid-column: 1 / -1; }
+  .hang { order: -1; margin-bottom: 3.5rem; }
+  .pass { width: min(82%, 21rem); }
+}
+@media (max-width: 639px) {
+  .words p { font-size: 1rem; }
+  .points { gap: 1.25rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .words > div { transition: none; } .pass[data-swing] { animation: none; } }

@@ -1,0 +1,115 @@
+/*
+ * The shared look of every case study: one grid, one set of sizes, one rhythm.
+ * A project only sets --paper, --ink, --soft and --accent, and brings its own hero and one special moment.
+ */
+.root {
+  --paper: #f7f6f2;
+  --ink: #0f0f0f;
+  --soft: #4f4e4a;
+  --accent: #0d99ff;
+  --gap: clamp(1rem, 1.7vw, 1.5rem);
+  --space: clamp(6rem, 11vw, 11rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+.root section { scroll-margin-top: 3rem; }
+
+/* ---------- hero: logo on column line 1, facts and headline on column line 4 ---------- */
+.hero { display: flex; min-height: calc(100svh - 3rem); flex-direction: column; justify-content: space-between; padding-top: clamp(1.5rem, 2.6vw, 2.5rem); padding-bottom: clamp(1.5rem, 2.6vw, 2.5rem); }
+.heroTop { align-items: start; row-gap: 1.75rem; }
+.logo { grid-column: 1 / 4; width: min(100%, 13rem); height: auto; }
+.facts { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); font-size: 1.0625rem; line-height: 1.35; }
+.facts dt { color: var(--soft); }
+.facts dd { margin: 0; font-weight: 600; }
+.h1 { grid-column: 4 / 10; align-self: center; margin: 0; font-family: var(--font-display); font-variation-settings: "opsz" 96; font-size: clamp(2.9rem, 6.6vw, 6.75rem); font-weight: 700; line-height: 0.92; letter-spacing: -0.055em; max-width: 5em; }
+
+/* Column line 1 holds the small things, column line 4 holds the story. */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.main { grid-column: 4 / -1; }
+
+.title { margin: 0; font-family: var(--font-display); font-variation-settings: "opsz" 96; font-size: clamp(2.6rem, 5vw, 4.75rem); font-weight: 700; line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
+.body { margin-top: 1.5rem; max-width: 36rem; font-size: clamp(1.125rem, 1.35vw, 1.25rem); line-height: 1.5; }
+.body p + p { margin-top: 1em; }
+.caption { margin-top: 1rem; max-width: 40rem; font-size: 1rem; line-height: 1.5; color: var(--soft); }
+.section { padding-top: var(--space); }
+
+/* ---------- the short version, and problem + decision ---------- */
+.short, .why { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 1.75rem var(--gap); margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; font-size: clamp(1.125rem, 1.35vw, 1.25rem); line-height: 1.45; }
+.short > div { grid-column: span 3; padding-right: 0.75rem; }
+.why > div { grid-column: span 4; padding-right: 0.75rem; }
+.short dt, .why dt { color: var(--soft); }
+.short dd, .why dd { margin: 0.35rem 0 0; font-weight: 500; }
+
+/* ---------- screens ---------- */
+.shots { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.shots img { display: block; width: 100%; height: auto; border: 1.5px solid var(--ink); border-radius: clamp(0.75rem, 1.4vw, 1.25rem); background: var(--paper); }
+.section[data-split] { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap); }
+.section[data-split] > div:first-child { grid-column: 1 / 5; }
+.section[data-split] .why > div { grid-column: 1 / -1; }
+.shots img + img { margin-top: var(--gap); }
+.shots[data-kind="phones"] img + img { margin-top: 0; }
+.shots[data-kind="panel"] { grid-column: 5 / -1; margin-top: 0; padding-left: 2.5rem; }
+.shots[data-kind="panel"] img { border: 0; border-radius: 0; background: none; }
+.shots[data-kind="phones"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: end; }
+.shots[data-kind="phones"] img { border-radius: clamp(1.25rem, 2.6vw, 2.4rem); }
+.shots[data-kind="pages"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+.shots[data-kind="pages"] img { border-radius: clamp(0.4rem, 0.8vw, 0.75rem); }
+.shots[data-kind="pair"] { display: grid; grid-column: 5 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: 0; padding-left: 2.5rem; }
+.shots[data-kind="pair"] img { border-radius: clamp(1rem, 1.7vw, 1.6rem); }
+.shots[data-kind="pages"] img + img, .shots[data-kind="pair"] img + img { margin-top: 0; }
+
+/* ---------- colour and type ---------- */
+.colours { display: flex; height: clamp(16rem, 26vw, 24rem); margin-top: clamp(2rem, 4vw, 3.5rem); overflow: hidden; border: 1.5px solid var(--ink); border-radius: clamp(0.75rem, 1.4vw, 1.25rem); }
+.colours > div { display: flex; flex-basis: 0; min-width: 6.5rem; flex-direction: column; justify-content: flex-end; padding: 1.1rem; font-size: 1.0625rem; line-height: 1.35; }
+.type { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(3rem, 5vw, 4.5rem); }
+.type p { font-size: clamp(2rem, 3.5vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; }
+.type img { display: block; width: auto; max-width: 100%; height: auto; max-height: clamp(3rem, 5vw, 4.5rem); margin-bottom: 0.4rem; }
+.type p[data-display] { letter-spacing: -0.05em; }
+.type span { display: block; margin-top: 0.75rem; font-size: 1rem; line-height: 1.4; color: var(--soft); }
+
+/* ---------- beside the story: where you are ---------- */
+.side { grid-column: 1 / 4; padding-top: var(--space); }
+.sideInner { position: sticky; top: 6rem; margin-right: 1.5rem; }
+.nav { margin: 1.5rem 0 0; padding: 0; list-style: none; font-size: 1.0625rem; }
+.nav li { padding: 0.4rem 0; color: var(--soft); }
+.nav li[data-on] { color: var(--ink); font-weight: 700; }
+.nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- the one moment ---------- */
+.moment { margin-top: var(--space); padding-block: var(--space); background: var(--ink); color: var(--paper); }
+.momentHead { grid-column: 4 / -1; }
+.momentHead > p { margin-top: 1.5rem; max-width: 36rem; font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.45; }
+
+/* ---------- about ---------- */
+.about { padding-block: var(--space); }
+.portrait { grid-column: 1 / 4; width: calc(100% - 1.5rem); aspect-ratio: 4 / 5; object-fit: cover; border-radius: clamp(0.75rem, 1.4vw, 1.25rem); }
+.links { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin-top: 2rem; font-size: clamp(1.25rem, 2.1vw, 2rem); font-weight: 600; letter-spacing: -0.02em; }
+.links a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.links a:hover { background: var(--ink); color: var(--paper); text-decoration-color: var(--ink); }
+
+@media (max-width: 1023px) {
+  .main, .logo, .facts, .h1, .momentHead { grid-column: 1 / -1; }
+  .side { display: none; }
+  .logo { width: 10.5rem; }
+  .facts { font-size: 1rem; }
+  .portrait { grid-column: 1 / 8; width: 100%; margin-bottom: 2.5rem; }
+  .section[data-split] { display: block; }
+  .shots[data-kind="pair"] { margin-top: clamp(2rem, 4vw, 3.5rem); padding-left: 0; }
+  .shots[data-kind="panel"] { margin-top: clamp(2rem, 4vw, 3.5rem); padding-left: 0; max-width: 32rem; }
+}
+
+@media (max-width: 639px) {
+  .facts { grid-template-columns: 1fr; gap: 0.35rem; }
+  .facts div { display: grid; grid-template-columns: 5.5rem 1fr; }
+  .short, .why { gap: 1.25rem; }
+  .short > div, .why > div { grid-column: 1 / -1; }
+  .colours { flex-direction: column; height: 30rem; }
+  .colours > div { min-width: 0; min-height: 4.4rem; flex-direction: row; align-items: center; justify-content: space-between; padding-block: 0.6rem; }
+  .type { grid-template-columns: 1fr; gap: 2rem; }
+  .type p { font-size: 2.75rem; }
+  /* Phone screens sit in one row you can swipe, so the page stays short. */
+  .shots[data-kind="phones"], .shots[data-kind="pages"] { display: flex; align-items: flex-start; margin-inline: calc(-1 * clamp(1rem, 3.5vw, 3rem)); padding-inline: clamp(1rem, 3.5vw, 3rem); scroll-padding-inline: clamp(1rem, 3.5vw, 3rem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .shots[data-kind="phones"]::-webkit-scrollbar, .shots[data-kind="pages"]::-webkit-scrollbar { display: none; }
+  .shots[data-kind="phones"] img, .shots[data-kind="pages"] img { flex: none; width: 74vw; scroll-snap-align: start; }
+  .links { flex-direction: column; }
+}

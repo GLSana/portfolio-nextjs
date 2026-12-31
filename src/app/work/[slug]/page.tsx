@@ -8,6 +8,15 @@ import { ChatThread } from "@/components/cases/ChatCase";
 import { getCase, getCases, type CaseStudy, type Frame } from "@/lib/cases";
 import { isUnlocked } from "@/lib/access";
 import { Gate } from "@/components/cases/Gate";
+import { ChargeCase } from "@/components/cases/charge/ChargeCase";
+import { KeyCase } from "@/components/cases/key/KeyCase";
+import { MeetCase } from "@/components/cases/meet/MeetCase";
+import { PassCase } from "@/components/cases/pass/PassCase";
+import { ShopCase } from "@/components/cases/shop/ShopCase";
+import { SunCase } from "@/components/cases/sun/SunCase";
+import { TimerCase } from "@/components/cases/timer/TimerCase";
+import { WheelsCase } from "@/components/cases/wheels/WheelsCase";
+import { profile } from "@/data/content";
 
 // Only slugs present in the private data get a page; everything else 404s.
 // Rendered per request, because the password cookie decides what is shown.
@@ -51,6 +60,74 @@ function PhoneShot({ f, className = "", priority = false }: { f: Frame; classNam
   );
 }
 
+/** Same top bar on every case study, whatever its own design is. */
+function CaseHeader({ c }: { c: CaseStudy }) {
+  return (
+    <header className="sticky top-0 z-40 flex h-12 items-center justify-between border-b border-black/10 bg-white px-3 text-[13px] sm:px-4">
+      <div className="flex min-w-0 items-center gap-2.5">
+        <Link href="/" className="grid size-7 shrink-0 place-items-center rounded-md bg-ink font-display text-sm font-bold text-white" aria-label="Home">
+          a
+        </Link>
+        <Link href="/#work" className="text-ink-3 hover:text-ink">
+          Work /
+        </Link>
+        <span className="truncate font-medium">{c.name}</span>
+      </div>
+      {c.public ? (
+        <span className="rounded-md border border-ink/20 px-2 py-0.5 text-[12px] font-medium text-ink-2">Side project</span>
+      ) : (
+        <span className="rounded-md border border-orange px-2 py-0.5 text-[12px] font-medium text-orange">Shared privately</span>
+      )}
+    </header>
+  );
+}
+
+/** Same ending on every case study: next project, then the footer line. */
+function CaseEnd({ c, next }: { c: CaseStudy; next?: CaseStudy }) {
+  return (
+    <>
+      {/* ---------- next project ---------- */}
+      {next && next.slug !== c.slug && (
+        <Link
+          href={`/work/${next.slug}`}
+          data-cursor="Next project"
+          className="group block overflow-hidden"
+          style={{ background: next.brand.canvas, color: next.brand.ink }}
+        >
+          <div className="wrap flex items-end justify-between gap-6 py-16 sm:py-24">
+            <div className="min-w-0">
+              <p className="text-[15px] font-medium">Next project</p>
+              <p
+              className="display mt-3 font-extrabold leading-[0.85]"
+              style={{ fontSize: `clamp(2rem, ${Math.min(11, 105 / next.name.length)}vw, 10rem)` }}
+            >
+              {next.name}
+            </p>
+            </div>
+            <svg
+              viewBox="0 0 64 64"
+              className="size-16 shrink-0 transition-transform duration-300 group-hover:translate-x-2 sm:size-24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="5"
+              aria-hidden
+            >
+              <path d="M8 32h46M36 14l18 18-18 18" />
+            </svg>
+          </div>
+        </Link>
+      )}
+
+      <div className="wrap flex flex-wrap items-center justify-between gap-3 py-8 text-sm">
+        <Link href="/#work" className="font-medium underline underline-offset-4">
+          Back to all work
+        </Link>
+        <span className="text-ink-3">Designs © their respective owners.</span>
+      </div>
+    </>
+  );
+}
+
 /* ---------- page ---------- */
 
 export default async function CasePage({
@@ -81,6 +158,29 @@ export default async function CasePage({
   // Long names shrink so the name always fits on one line.
   const nameVw = Math.min(16.5, 152 / Math.max(c.name.length, 1));
 
+  if (c.story) {
+    const me = { email: profile.email, linkedin: profile.linkedin };
+    const story = c.story;
+    return (
+      <>
+        <Cursor />
+        <ScrollProgress />
+        <CaseHeader c={c} />
+        <main className="overflow-x-clip bg-paper">
+          {story.kind === "timer" && <TimerCase story={story} {...me} />}
+          {story.kind === "charge" && <ChargeCase story={story} {...me} />}
+          {story.kind === "shop" && <ShopCase story={story} {...me} />}
+          {story.kind === "meet" && <MeetCase story={story} {...me} />}
+          {story.kind === "key" && <KeyCase story={story} {...me} />}
+          {story.kind === "sun" && <SunCase story={story} {...me} />}
+          {story.kind === "pass" && <PassCase story={story} {...me} />}
+          {story.kind === "wheels" && <WheelsCase story={story} {...me} />}
+          <CaseEnd c={c} next={next} />
+        </main>
+      </>
+    );
+  }
+
   const facts: [string, string][] = [
     ["Role", c.role],
     ["Client", c.client],
@@ -97,22 +197,7 @@ export default async function CasePage({
       <Cursor />
       <ScrollProgress />
 
-      <header className="sticky top-0 z-40 flex h-12 items-center justify-between border-b border-black/10 bg-white px-3 text-[13px] sm:px-4">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <Link href="/" className="grid size-7 shrink-0 place-items-center rounded-md bg-ink font-display text-sm font-bold text-white" aria-label="Home">
-            a
-          </Link>
-          <Link href="/#work" className="text-ink-3 hover:text-ink">
-            Work /
-          </Link>
-          <span className="truncate font-medium">{c.name}</span>
-        </div>
-        {c.public ? (
-          <span className="rounded-md border border-ink/20 px-2 py-0.5 text-[12px] font-medium text-ink-2">Side project</span>
-        ) : (
-          <span className="rounded-md border border-orange px-2 py-0.5 text-[12px] font-medium text-orange">Shared privately</span>
-        )}
-      </header>
+      <CaseHeader c={c} />
 
       <main className="overflow-x-clip bg-paper">
         {/* ---------- cover: brand colour, giant name, screens rising over it ---------- */}
@@ -257,39 +342,7 @@ export default async function CasePage({
           )}
         </section>
 
-        {/* ---------- next project ---------- */}
-        {next && next.slug !== c.slug && (
-          <Link
-            href={`/work/${next.slug}`}
-            data-cursor="Next project"
-            className="group block overflow-hidden"
-            style={{ background: next.brand.canvas, color: next.brand.ink }}
-          >
-            <div className="wrap flex items-end justify-between gap-6 py-16 sm:py-24">
-              <div className="min-w-0">
-                <p className="text-[15px] font-medium">Next project</p>
-                <p className="display mt-3 break-words text-[clamp(3.5rem,11vw,10rem)] font-extrabold leading-[0.85]">{next.name}</p>
-              </div>
-              <svg
-                viewBox="0 0 64 64"
-                className="size-16 shrink-0 transition-transform duration-300 group-hover:translate-x-2 sm:size-24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="5"
-                aria-hidden
-              >
-                <path d="M8 32h46M36 14l18 18-18 18" />
-              </svg>
-            </div>
-          </Link>
-        )}
-
-        <div className="wrap flex flex-wrap items-center justify-between gap-3 py-8 text-sm">
-          <Link href="/#work" className="font-medium underline underline-offset-4">
-            Back to all work
-          </Link>
-          <span className="text-ink-3">Designs © their respective owners.</span>
-        </div>
+        <CaseEnd c={c} next={next} />
       </main>
     </>
   );

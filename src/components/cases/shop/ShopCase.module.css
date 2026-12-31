@@ -1,0 +1,38 @@
+/* Only what belongs to this project: the shutter and the busy day slider.
+   Orange is only for the shutter and the handle. Everything else comes from shared/CaseParts. */
+.root { --paper: #fbf8f4; --ink: #09090b; --soft: #57534d; --accent: #ff6900; --slat: 2.6rem; --step: 3.25rem; }
+
+/* ---------- hero ---------- */
+.hero { justify-content: flex-start; gap: clamp(2rem, 5svh, 3.5rem); padding-bottom: 0; }
+.hero h1 { grid-column: 4 / -1; max-width: 7.6em; }
+.front { position: relative; overflow: hidden; border: 1.5px solid var(--ink); border-radius: clamp(0.75rem, 1.4vw, 1.25rem); background: #fff; }
+.front > img { display: block; width: 100%; height: auto; }
+/* Flat slats with a crisp line between them, and a dark bar at the bottom. */
+.shutter { position: absolute; inset: 0 0 var(--step); display: flex; justify-content: center; border-bottom: 1.1rem solid var(--ink); background: repeating-linear-gradient(var(--accent) 0 calc(var(--slat) - 1.5px), var(--ink) calc(var(--slat) - 1.5px) var(--slat)); transition: transform 1.7s cubic-bezier(0.7, 0, 0.2, 1); }
+.shutter img { width: min(62%, 46rem); height: auto; margin-top: clamp(3rem, 11%, 8rem); align-self: flex-start; }
+.front[data-open] .shutter { transform: translateY(-101%); }
+.front button { position: relative; display: block; width: 100%; height: var(--step); border-top: 1.5px solid var(--ink); background: var(--ink); color: #fff; font-size: 1.0625rem; font-weight: 500; cursor: pointer; }
+.front button:hover { background: #fff; color: var(--ink); }
+
+/* ---------- small door beside the story: it opens as you read ---------- */
+.door { position: relative; display: grid; width: 8rem; height: 5.25rem; place-items: center; overflow: hidden; border: 1.5px solid var(--ink); border-radius: 0.5rem; background: #fff; font-family: var(--sc-serif), serif; font-size: 2.25rem; line-height: 1; }
+.door i { position: absolute; inset: 0; border-bottom: 5px solid var(--ink); background: repeating-linear-gradient(var(--accent) 0 0.7rem, var(--ink) 0.7rem calc(0.7rem + 1.5px)); }
+
+/* ---------- the moment ---------- */
+.day { position: relative; margin-top: clamp(3rem, 6vw, 5.5rem); overflow: hidden; border-radius: clamp(0.75rem, 1.4vw, 1.25rem); user-select: none; }
+.day img { display: block; width: 100%; height: auto; }
+.after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--at)); }
+.day input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.day > i { position: absolute; top: 0; bottom: 0; left: var(--at); width: 3px; margin-left: -1.5px; background: var(--accent); pointer-events: none; }
+.day > i svg { position: absolute; top: 60%; left: 50%; width: 3.5rem; height: 3.5rem; padding: 1rem; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); }
+.day input:focus-visible + i svg { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+@media (max-width: 1023px) {
+  .hero { min-height: 0; }
+  .root { --slat: 1.7rem; }
+  .hero h1 { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .shutter { border-bottom-width: 0.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .shutter { transition: none; } }

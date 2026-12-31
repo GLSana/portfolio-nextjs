@@ -1,0 +1,38 @@
+/* Only what belongs to this project: the sunrise and the logo.
+   Yellow is only for the sun. Everything else comes from shared/CaseParts. */
+.root { --paper: #ffffff; --ink: #02295c; --soft: #4a5d7a; --accent: #edc531; --sea: #023e8a; }
+
+/* ---------- hero ---------- */
+.stage { display: flex; min-height: calc(100svh - 3rem); flex-direction: column; overflow: hidden; }
+.stage .hero { min-height: 0; flex: none; gap: clamp(2rem, 5svh, 3.5rem); padding-bottom: 0; }
+.hero h1 { grid-column: 4 / -1; max-width: 7.4em; }
+.sea { display: block; width: 100%; flex: 1 0 clamp(17rem, 34vw, 32rem); height: 0; margin-top: clamp(-3rem, -4vw, -1rem); }
+.sun { animation: up 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both; }
+.bird { animation: fly 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both; }
+@keyframes up { from { transform: translateY(330px); } to { transform: none; } }
+@keyframes fly { from { transform: translate(-900px, -120px) scale(4.6); } to { transform: translate(-138px, -222px) scale(4.6); } }
+.bird { transform: translate(-138px, -222px) scale(4.6); }
+
+/* ---------- the moment ---------- */
+.rise { margin-top: clamp(3rem, 6vw, 5.5rem); align-items: center; }
+.sky { grid-column: 4 / 9; }
+.mark { display: block; width: 100%; height: auto; overflow: visible; }
+.tell { grid-column: 9 / -1; }
+.what { min-height: 9rem; font-size: 1.25rem; line-height: 1.45; }
+.what b { display: block; margin-bottom: 0.6rem; font-family: var(--font-display); font-variation-settings: "opsz" 96; font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1; letter-spacing: -0.05em; }
+.hint { margin-top: 0.9rem; font-size: 1.0625rem; color: #c3d2e8; }
+.tell input { display: block; width: 100%; height: 2.75rem; margin: 1rem 0 0; appearance: none; background: none; cursor: grab; }
+.tell input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #fff; }
+.tell input::-moz-range-track { height: 6px; border-radius: 3px; background: #fff; }
+.tell input::-webkit-slider-thumb { width: 2.75rem; height: 2.75rem; margin-top: calc(3px - 1.375rem); appearance: none; border: 0; border-radius: 50%; background: var(--accent); }
+.tell input::-moz-range-thumb { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--accent); }
+.tell input:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+
+@media (max-width: 1023px) {
+  .stage { min-height: 0; }
+  .root .hero h1, .sky, .tell { grid-column: 1 / -1; }
+  .sky { max-width: 26rem; }
+  .sea { flex-basis: clamp(17rem, 50vw, 28rem); margin-top: 1rem; }
+  .what { min-height: 7.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sun, .bird { animation: none; } }
